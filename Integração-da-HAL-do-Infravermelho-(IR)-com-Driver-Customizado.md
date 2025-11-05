@@ -31,7 +31,7 @@ Durante a análise do repositório, foram localizados dois diretórios principai
 * **1.0** → versão antiga, baseada em HIDL
 * **AIDL** → versão moderna, utilizada nas versões recentes do AOSP (a escolhida neste projeto)
 
-Na pasta `hardware/interfaces/ir/aidl/default`, foram encontrados exemplos de implementação da HAL (`main.cpp`, `ConsumerIr.cpp`, etc.), que servem apenas como referência e não acessam o hardware real.
+Na pasta `hardware/interfaces/ir/aidl/default`, foi encontrado um exemplo de implementação da HAL (`main.cpp`, `ConsumerIr.cpp`, etc.), que servem apenas como referência e não acessam o hardware real.
 
 ---
 
