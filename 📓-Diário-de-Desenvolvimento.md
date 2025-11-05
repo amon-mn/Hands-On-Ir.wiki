@@ -46,7 +46,7 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 
 
-## 📅 03/10/2025 – Sprint 0 (Planejamento)
+## 📅 03/10/2025 – Sprint 0 
 
 **Presentes:** Marcelo, Thiago, Mateus
 
@@ -62,19 +62,18 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 ### 🔜 Próximos Passos
 
 * [Todos] Configurar os ambientes de desenvolvimento (HAL, Driver e Firmware).
-* [Amon / Mateus] Documentar o fluxo de comunicação entre HAL e Driver.
 
 ---
 
-## 📅 06/10/2025 – Sprint 1 (Conexão Core Mínima)
+## 📅 06/10/2025 – Sprint 1 
 
 **Presentes:** Amon, Thiago, Mateus, George
 
 ### ✅ Atividades Chave
 
-* **Pesquisa HAL (Thiago):** Investigação sobre a implementação da HAL no AOSP.
-* **Estudo da Interface AIDL (Mateus):** Análise da interface AIDL para compreender o método `transmit()` e o formato de dados.
-* **Depuração do Driver (Amon):** Análise de logs `dmesg` e identificação do erro de *timeout* na transmissão.
+* **Pesquisa HAL:** Investigação sobre a implementação da HAL no AOSP.
+* **Estudo da Interface AIDL:** Análise da interface AIDL para compreender o método `transmit()` e o formato de dados.
+* **Depuração do Driver:** Análise de logs `dmesg` e identificação do erro de *timeout* na transmissão.
 
 ### ⚠️ Problemas Encontrados
 
@@ -85,19 +84,20 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 * [Amon] Investigar causas do *timeout* (baud rate e formato do pacote TX).
 * [Thiago / Mateus] Continuar o estudo da AIDL e estruturar o modelo de comunicação HAL ↔ Driver.
+* [George] Criação de um Fluxograma detalhado de Desenvolvimento do Projeto.
 
 ---
 
-## 📅 08/10/2025 – Sprint 1 (Reunião de Alinhamento)
+## 📅 08/10/2025 – Sprint 1
 
 **Presentes:** Amon, Thiago, Mateus, George, Marcelo
 
 ### ✅ Atividades Chave
 
 * **Reunião com Orientador:** Discussão com o professor Eduardo Souto sobre o andamento do projeto e priorização das atividades.
-* **HAL (Thiago):** Criação de nova interface de sensor IR baseada na HAL do AOSP.
-* **Pesquisa Framework (Mateus):** Estudo do funcionamento das classes `ConsumerIr` e `BnConsumerIr`.
-* **Driver (Amon):** Correção do erro de *timeout* identificando diferença de baud rate (9600 → 115200). Implementação da função `ir_config_serial` no `usb_probe`.
+* **HAL:** Criação de nova interface de sensor IR baseada na HAL do AOSP.
+* **Pesquisa Framework:** Estudo do funcionamento das classes `ConsumerIr` e `BnConsumerIr`.
+* **Driver:** Correção do erro de *timeout* identificando diferença de baud rate (9600 → 115200). Implementação da função `ir_config_serial` no `usb_probe`.
 
 ### ⚠️ Problemas Encontrados
 
@@ -111,15 +111,14 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 ---
 
-## 📅 10/10/2025 – Sprint 1 (Correções e Integração)
+## 📅 10/10/2025 – Sprint
 
-**Presentes:** Amon, Thiago, Mateus, George, Marcelo
+**Presentes:** Amon, Thiago, Mateus, Marcelo
 
 ### ✅ Atividades Chave
 
-* **HAL (Thiago):** Ajustes e testes de permissões SEPolicy.
-* **HAL (Mateus):** Primeira implementação no `main.cpp` e tentativa de registro do serviço HAL.
-* **Driver (Amon):** Compilação com correção de baud rate; comunicação estabelecida, mas com erro de parsing do firmware (`[ERR] use: TX <freqHz>`).
+* **HAL:** Primeira implementação no `main.cpp`, tentativa de registro do serviço HAL e ajustes e testes de permissões SEPolicy.
+* **Driver:** Compilação com correção de baud rate; comunicação estabelecida, mas com erro de parsing do firmware (`[ERR] use: TX <freqHz>`).
 
 ### ⚠️ Problemas Encontrados
 
@@ -131,18 +130,19 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 * [Mateus] Corrigir a formatação da string enviada pela HAL.
 * [Amon] Ajustar a função de parsing do firmware.
 * [Thiago] Revisar políticas SEPolicy da HAL.
+* [George] Levantamento de requisitos para construção de um hardware com maior alcance do sunal de IR.
 
 ---
 
-## 📅 13/10/2025 – Sprint 2 (Integração Ponta-a-Ponta)
+## 📅 13/10/2025 – Sprint 2 
 
-**Presentes:** Amon, Thiago, Mateus, George, Marcelo
+**Presentes:** Amon, Thiago, Mateus, George
 
 ### ✅ Atividades Chave
 
 * **Reunião com Orientador:** Alinhamento geral com o professor Eduardo Souto.
-* **HAL (Mateus):** Validação da execução no `adb shell` e verificação dos logs de inicialização (`IR HAL starting...`).
-* **Driver (Amon):** Refatoração da função `usb_send_cmd_ir` com uso de buffers e ponteiros para leitura de pacotes fragmentados.
+* **HAL:** Validação da execução no `adb shell` e verificação dos logs de inicialização (`IR HAL starting...`).
+* **Driver:** Refatoração da função `usb_send_cmd_ir` com uso de buffers e ponteiros para leitura de pacotes fragmentados.
 
 ### ⚠️ Problemas Encontrados
 
@@ -153,18 +153,19 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 * [Amon / Mateus] Testar integração HAL ↔ Driver com novo formato TX.
 * [Thiago] Revisar e corrigir SEPolicy.
+* [George] Correções de bugs no firmware.
 
 ---
 
-## 📅 15/10/2025 – Sprint 2 (Depuração e Testes)
+## 📅 15/10/2025 – Sprint 2 
 
-**Presentes:** Amon, Thiago, Mateus, George, Marcelo
+**Presentes:** Amon, Thiago, Mateus
 
 ### ✅ Atividades Chave
 
-* **Driver (Amon):** Criação da função `run_direct_test` no `usb_probe` para depuração independente da HAL.
-* **HAL (Mateus):** Primeira execução bem-sucedida com `ps -A | grep ir-service`.
-* **Driver / Firmware (Thiago):** Testes de hardware e comunicação direta.
+* **Driver:** Criação da função `run_direct_test` no `usb_probe` para depuração independente da HAL.
+* **HAL:** Primeira execução bem-sucedida com `ps -A | grep ir-service`.
+* **Driver / Firmware:** Testes de hardware e comunicação direta.
 
 ### ⚠️ Problemas Encontrados
 
@@ -179,15 +180,15 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 ---
 
-## 📅 17/10/2025 – Sprint 2 (Validação Driver/Firmware)
+## 📅 17/10/2025 – Sprint 2 
 
-**Presentes:** Amon, Thiago, Mateus, George
+**Presentes:** Amon, Thiago, Mateus
 
 ### ✅ Atividades Chave
 
-* **Driver (Amon):** Validação do bug de parsing resolvido (`[OK] TX`).
-* **App (Mateus):** Início do desenvolvimento do app de teste em Java.
-* **Hardware (Thiago):** Testes de controle do Datashow utilizando o driver.
+* **Driver:** Validação do bug de parsing resolvido (`[OK] TX`).
+* **App:** Início do desenvolvimento do app de teste em Java.
+* **Hardware:** Testes de controle do Datashow utilizando o driver.
 
 ### ⚠️ Problemas Encontrados
 
@@ -200,15 +201,15 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 ---
 
-## 📅 20/10/2025 – Sprint 2 (Refatoração e Logs)
+## 📅 20/10/2025 – Sprint 2
 
-**Presentes:** Amon, Thiago, Mateus, George, Marcelo
+**Presentes:** Amon, Thiago, Mateus
 
 ### ✅ Atividades Chave
 
-* **HAL (Mateus):** `transmit()` funcionando corretamente, com logs em tempo real no `logcat`.
-* **Driver (Amon):** Início da refatoração da arquitetura do app (migração para `HomeActivity` + `DeviceActivity`).
-* **Infra (Thiago):** Instalação do AOSP e criação do produto Kraken para testes.
+* **HAL:** `transmit()` funcionando corretamente, com logs em tempo real no `logcat`.
+* **Driver:** Início da refatoração da arquitetura do app (migração para `HomeActivity` + `DeviceActivity`).
+* **Infra:** Instalação do AOSP e criação do produto Kraken para testes.
 
 ### ⚠️ Problemas Encontrados
 
@@ -216,21 +217,20 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 ### 🔜 Próximos Passos
 
-* [Mateus / Thiago] Ajustar permissões SEPolicy.
 * [Amon] Prosseguir na reestruturação do app.
 
 ---
 
-## 📅 22/10/2025 – Sprint 2 (Integração HAL ↔ App)
+## 📅 22/10/2025 – Sprint 2 
 
 **Presentes:** Amon, Thiago, Mateus, George, Marcelo
 
 ### ✅ Atividades Chave
 
 * **Reunião com Orientador:** Revisão de status e próximos marcos do projeto.
-* **HAL (Mateus):** Testes de escrita no sysfs, enfrentando erros de permissão.
-* **Driver (Thiago):** Testes de integração HAL ↔ Driver.
-* **App (Amon):** Criação do banco de dados Room com `IrCommand`, `IrCommandDAO` e `IrCommandDatabase`.
+* **HAL:** Testes de escrita no sysfs, enfrentando erros de permissão.
+* **Driver:** Testes de integração HAL ↔ Driver.
+* **App:** Criação do banco de dados Room com `IrCommand`, `IrCommandDAO` e `IrCommandDatabase`.
 
 ### ⚠️ Problemas Encontrados
 
@@ -243,16 +243,16 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 ---
 
-## 📅 29/10/2025 – Sprint 3 (Estabilidade e App)
+## 📅 29/10/2025 – Sprint 3 
 
 **Presentes:** Amon, Thiago, Mateus
 
 ### ✅ Atividades Chave
 
 * **Reunião com Orientador:** Alinhamento de metas da Sprint 3.
-* **HAL (Mateus):** Escrita no sysfs concluída, com análise do payload e logs.
-* **Driver (Thiago):** Ajustes na HAL e testes de controle do Datashow.
-* **App (Amon):** Implementação da persistência e pop-ups de edição (`AlertDialog` e `CommandAdapter`).
+* **HAL:** Escrita no sysfs concluída, com análise do payload e logs.
+* **Driver:** Ajustes na HAL e testes de controle do Datashow.
+* **App:** Implementação da persistência e pop-ups de edição (`AlertDialog` e `CommandAdapter`).
 
 ### ⚠️ Problemas Encontrados
 
@@ -265,15 +265,14 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 ---
 
-## 📅 31/10/2025 – Sprint 3 (Integração Final)
+## 📅 31/10/2025 – Sprint 3 
 
 **Presentes:** Amon, Thiago, Mateus
 
 ### ✅ Atividades Chave
 
-* **HAL (Thiago):** Ajustes finais e correção da implementação para uso da HAL do `android.hardware.ir-service`.
-* **HAL (Mateus):** Integração completa do fluxo APP → Framework → HAL → sysfs, validada com logs no emulador.
-* **App (Amon):** Correção do bug de refresh da `ListView`.
+* **HAL:** Integração completa do fluxo APP → Framework → HAL → sysfs, validada com logs no emulador.
+* **App:** Correção do bug de refresh da `ListView`.
 
 ### ⚠️ Problemas Encontrados
 
@@ -286,15 +285,15 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 ---
 
-## 📅 03/11/2025 – Sprint 3 (Encerramento e Revisão)
+## 📅 03/11/2025 – Sprint 3
 
 **Presentes:** Amon, Thiago, Mateus
 
 ### ✅ Atividades Chave
 
 * **Reunião com Orientador:** Revisão dos resultados da integração completa.
-* **HAL e App (Thiago, Mateus):** Ajustes finais da comunicação HAL ↔ Driver ↔ App no emulador.
-* **App (Amon):** Implementação da funcionalidade de pesquisa (`SearchView`) na `HomeActivity` e `DeviceActivity`.
+* **HAL e App:** Ajustes finais da comunicação HAL ↔ Driver ↔ App no emulador.
+* **App:** Implementação da funcionalidade de pesquisa (`SearchView`) na `HomeActivity` e `DeviceActivity`.
 
 ### ⚠️ Problemas Encontrados
 
@@ -303,5 +302,5 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 ### 🔜 Próximos Passos
 
 * [Todos] Preparar documentação e relatório técnico final do projeto DevTitans IR.
-* [Mateus / Amon] Consolidar documentação da HAL e App na Wiki.
+* [Amon / Mateus / Thiago] Consolidar documentação da HAL e App na Wiki.
 * [Thiago] Validar testes com hardware físico.
