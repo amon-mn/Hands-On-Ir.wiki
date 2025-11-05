@@ -1,5 +1,3 @@
-# Integração da HAL do Infravermelho (IR) com Driver Customizado
-
 ## Objetivo
 
 O foco da HAL (Hardware Abstraction Layer) é integrar o **driver customizado** criado para envio de comandos no formato:
