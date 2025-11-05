@@ -31,14 +31,14 @@ Durante a análise do repositório, foram localizados dois diretórios principai
 * **1.0** → versão antiga, baseada em HIDL
 * **AIDL** → versão moderna, utilizada nas versões recentes do AOSP (a escolhida neste projeto)
 
-Na pasta `hardware/interfaces/ir/aidl/default`, foi encontrado um exemplo de implementação da HAL (`main.cpp`, `ConsumerIr.cpp`, etc.), que servem apenas como referência e não acessam o hardware real.
+Na pasta `aosp/hardware/interfaces/ir/aidl/default`, foi encontrado um exemplo de implementação da HAL (`main.cpp`, `ConsumerIr.cpp`, etc.), que servem apenas como referência e não acessam o hardware real.
 
 ---
 
 ## Primeiro Obstáculo
 
 No início, não sabíamos que a HAL já fazia parte do AOSP.
-A equipe tentou **copiar manualmente os arquivos da HAL** para dentro do `device/`, o que causou **erros de compilação** e atrasos (mais de uma semana de tentativas).
+A equipe tentou **copiar manualmente os arquivos da HAL** para dentro do nosso produto `device/`, o que causou **erros de compilação** e atrasos (mais de uma semana de tentativas).
 
 Após suporte de **Mateus Preste (obrigado, Preste)**, entendemos que o caminho correto era **chamar a HAL padrão já existente** diretamente no `.mk` do dispositivo, sem duplicá-la.
 
@@ -49,7 +49,7 @@ Após suporte de **Mateus Preste (obrigado, Preste)**, entendemos que o caminho 
 1. **Localização da HAL existente**
 
    ```
-   hardware/interfaces/ir/aidl/default/
+   aosp/hardware/interfaces/ir/aidl/default/
    ```
 
 2. **Ativação da HAL no produto**
