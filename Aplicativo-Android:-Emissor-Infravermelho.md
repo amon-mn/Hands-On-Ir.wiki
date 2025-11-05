@@ -1,5 +1,5 @@
 <h2>Objetivo</h2>
-<p>Desenvolver aplicativos Android capazes de <strong>interagir com a HAL do Infravermelho (IR)</strong> e <strong>testar o driver customizado</strong>, permitindo o envio de sinais IR reais para dispositivos externos (como projetores, TVs e aparelhos de ar-condicionado).</p>
+<p>Desenvolver um aplicativo Android capazes de <strong>interagir com a HAL do Infravermelho (IR)</strong> e <strong>testar o driver customizado</strong>, permitindo o envio de sinais IR reais para dispositivos externos (como projetores, TVs e aparelhos de ar-condicionado).</p>
 <p>Foram criadas <strong>duas versões principais</strong> do aplicativo:</p>
 <ol>
 <li>
