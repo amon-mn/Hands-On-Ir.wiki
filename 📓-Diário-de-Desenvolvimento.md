@@ -42,7 +42,8 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 ### 🔜 Próximos Passos
 - [Amon / Marcelo / Mateus] Agendar reunião imediata para definir e documentar o Contrato **HAL ↔ Kernel** utilizando a pesquisa AOSP como guia.  
 - [Thiago / Marcelo / Mateus] Solucionar o erro de configuração do LineageOS para finalizar o ambiente de build no Moto G100.  
-- [Thiago] Iniciar o rascunho da UI do Aplicativo.  
+- [Thiago] Iniciar o rascunho da UI do Aplicativo.
+- [George] Montar projeto inicial em protoboard
 
 
 
@@ -108,12 +109,13 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 * [Amon] Recompilar e testar o driver com baud rate corrigido.
 * [Thiago / Mateus] Validar a criação e o registro da nova interface HAL no sistema.
+* [George] Definir a utilizaao do receptor de IR no projeto
 
 ---
 
 ## 📅 10/10/2025 – Sprint
 
-**Presentes:** Amon, Thiago, Mateus, Marcelo
+**Presentes:** Amon, Thiago, Mateus, Marcelo, George
 
 ### ✅ Atividades Chave
 
@@ -218,7 +220,7 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 ### 🔜 Próximos Passos
 
 * [Amon] Prosseguir na reestruturação do app.
-
+* [George] Desenvolvimento de um segundo prototipo para substituir a necessidade de utilizar o data show.
 ---
 
 ## 📅 22/10/2025 – Sprint 2 
