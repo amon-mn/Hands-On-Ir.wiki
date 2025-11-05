@@ -1,4 +1,3 @@
-<html><head></head><body><h1>Aplicativo Android para Emissão Infravermelha</h1>
 <h2>Objetivo</h2>
 <p>Desenvolver aplicativos Android capazes de <strong>interagir com a HAL do Infravermelho (IR)</strong> e <strong>testar o driver customizado</strong>, permitindo o envio de sinais IR reais para dispositivos externos (como projetores, TVs e aparelhos de ar-condicionado).</p>
 <p>Foram criadas <strong>duas versões principais</strong> do aplicativo:</p>
@@ -13,7 +12,7 @@
 <hr>
 <h2>1. App de Teste — <em>IrHalApp</em></h2>
 <p>O <strong>IrHalApp</strong> foi o primeiro aplicativo desenvolvido para validar o funcionamento completo da pilha Android → HAL → Driver → Firmware ESP32.</p>
-<h3>📲 Funcionalidades</h3>
+<h3>Funcionalidades</h3>
 <ul>
 <li>
 <p>Verifica se o emissor IR está disponível (<code inline="">hasIrEmitter()</code>).</p>
@@ -25,7 +24,7 @@
 <p>Envia sinais IR com frequência e padrões definidos pelo usuário (<code inline="">transmit()</code>).</p>
 </li>
 </ul>
-<h3>🧱 Estrutura</h3>
+<h3>Estrutura</h3>
 <ul>
 <li>
 <p>Linguagem: <strong>Java</strong></p>
@@ -43,7 +42,7 @@
 <pre><code class="language-xml">&lt;uses-feature android:name="android.hardware.consumerir" android:required="true" /&gt;
 &lt;uses-permission android:name="android.permission.TRANSMIT_IR" /&gt;
 </code></pre>
-<h3>🖼️ Interface</h3>
+<h3>Interface</h3>
 <p>A interface contém:</p>
 <ul>
 <li>
@@ -75,7 +74,7 @@ Padrão: 9000,4500,560,560,560,560,560,1690,560,560
 <hr>
 <h2>2. App Final — <em>IrRemote</em></h2>
 <p>Após validar o funcionamento da HAL, foi desenvolvido o <strong>aplicativo final</strong>, com foco em <strong>usabilidade e controle de múltiplos dispositivos</strong>.</p>
-<h3>🎨 Interface</h3>
+<h3>Interface</h3>
 <p>O app foi desenvolvido com <strong>design customizado</strong>, permitindo que o usuário:</p>
 <ul>
 <li>
@@ -97,7 +96,7 @@ No dispositivo <strong>DataShow</strong>, foram implementados comandos reais:</p
 </code></pre>
 <p>Esses comandos utilizam a biblioteca <code inline="">ConsumerIrManager</code> para enviar sinais diretamente à HAL, que repassa ao driver e ao firmware.</p>
 <hr>
-<h2>⚙️ Tecnologias e Integração</h2>
+<h2>Tecnologias e Integração</h2>
 
 Camada | Função | Interface
 -- | -- | --
@@ -111,8 +110,8 @@ Firmware ESP32 | Emite o sinal físico via LED IR | IRsend.sendRaw()
 <pre><code>App → HAL → Driver → Firmware (ESP32) → LED IR
 </code></pre>
 <hr>
-<h2>🧬 Resultados e Melhorias Futuras</h2>
-<p>✅ <strong>Concluído:</strong></p>
+<h2>Resultados e Melhorias Futuras</h2>
+<p><strong>Concluído:</strong></p>
 <ul>
 <li>
 <p>Aplicativo funcional e integrado com HAL real;</p>
@@ -124,7 +123,7 @@ Firmware ESP32 | Emite o sinal físico via LED IR | IRsend.sendRaw()
 <p>Interface intuitiva e responsiva.</p>
 </li>
 </ul>
-<p>⚠️ <strong>Pendências e melhorias:</strong></p>
+<p><strong>Pendências e melhorias:</strong></p>
 <ul>
 <li>
 <p>Permitir ao usuário <strong>cadastrar novos dispositivos</strong> diretamente pela interface;</p>
@@ -140,7 +139,7 @@ Firmware ESP32 | Emite o sinal físico via LED IR | IRsend.sendRaw()
 </li>
 </ul>
 <hr>
-<h2>📘 Conclusão</h2>
+<h2>Conclusão</h2>
 <p>A etapa de desenvolvimento dos aplicativos consolidou toda a integração da pilha de software:</p>
 <p><strong>Android App → HAL → Driver → Firmware → Hardware (LED IR)</strong></p>
 <p>O <strong>IrHalApp</strong> foi essencial para validar a comunicação técnica, enquanto o <strong>IrRemote</strong> representou a transição para um produto final utilizável, capaz de controlar dispositivos reais por infravermelho, com base na arquitetura completa desenvolvida pelo projeto.</p></body></html>
