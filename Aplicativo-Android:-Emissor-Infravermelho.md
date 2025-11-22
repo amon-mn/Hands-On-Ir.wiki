@@ -73,73 +73,125 @@ Padrão: 9000,4500,560,560,560,560,560,1690,560,560
 <p>O código completo inclui <code inline="">MainActivity.java</code>, <code inline="">activity_main.xml</code>, <code inline="">AndroidManifest.xml</code> e <code inline="">build.gradle</code>, conforme descrito na documentação técnica.</p>
 <hr>
 <h2>2. App Final — <em>IrRemote</em></h2>
-<p>Após validar o funcionamento da HAL, foi desenvolvido o <strong>aplicativo final</strong>, com foco em <strong>usabilidade e controle de múltiplos dispositivos</strong>.</p>
-<h3>Interface</h3>
-<p>O app foi desenvolvido com <strong>design customizado</strong>, permitindo que o usuário:</p>
+<p>Após a validação da HAL, o desenvolvimento do aplicativo final focou na <strong>usabilidade</strong>, no <strong>gerenciamento dinâmico</strong> e, principalmente, na capacidade de <strong>aprender novos sinais (IR Learning)</strong> diretamente do hardware.</p>
+
+<h3>Interface e Experiência do Usuário (UX)</h3>
+<p>O app foi projetado com uma interface moderna e responsiva, oferecendo as seguintes funcionalidades:</p>
 <ul>
-<li>
-<p>visualize o <strong>status da conexão IR</strong> (“Emissor IR Conectado”);</p>
-</li>
-<li>
-<p>cadastre <strong>dispositivos eletrônicos</strong> (ex: <em>DataShow</em>, <em>TV IR</em>, <em>SmartLamp</em>, <em>Ar-Condicionado Split</em>);</p>
-</li>
-<li>
-<p>adicione <strong>novos comandos IR</strong> informando nome, frequência e padrão;</p>
-</li>
-<li>
-<p>execute transmissões por meio de <strong>botões individuais</strong>.</p>
-</li>
+    <li>
+        <p><strong>Monitoramento de Status:</strong> Visualização em tempo real da conexão com o Emissor IR (Card de Status no topo).</p>
+    </li>
+    <li>
+        <p><strong>Gerenciamento de Dispositivos (CRUD Completo):</strong> Visualização em grid, criação via botão flutuante (+) e opções de <strong>Editar/Excluir</strong> via clique longo nos cards.</p>
+    </li>
+    <li>
+        <p><strong>Gerenciamento de Comandos:</strong> Listar, testar (enviar), editar e excluir comandos individuais dentro de cada dispositivo.</p>
+    </li>
+    <li>
+        <p><strong>Aprendizado de Sinais:</strong> Modo de aprendizado via FAB que exibe um <em>loading</em> ("Lendo sinal IR..."), aguarda o hardware capturar o sinal físico e preenche automaticamente o formulário.</p>
+    </li>
 </ul>
-<p>Exemplo prático:<br>
-No dispositivo <strong>DataShow</strong>, foram implementados comandos reais:</p>
-<pre><code>Freeze, Menu, Mute, Power, Seta para Direita/Esquerda/Cima/Baixo, Ok
+
+<h3>Arquitetura Técnica e Integração</h3>
+<p>O grande diferencial técnico desta versão é a capacidade de comunicar com APIs ocultas (<code>@hide</code>) do Framework Android para realizar a recepção de sinais.</p>
+
+<h4>Desafio Técnico: Acesso a APIs Ocultas</h4>
+<p>Para contornar a limitação do SDK oficial sem modificá-lo, utilizamos uma arquitetura baseada em <strong>Java Reflection</strong> e <strong>Dynamic Proxy</strong>:</p>
+<ul>
+    <li>
+        <p><strong>Reflection:</strong> Utilizado para invocar o método oculto <code>startLearning</code> do <code>ConsumerIrManager</code>.</p>
+    </li>
+    <li>
+        <p><strong>Dynamic Proxy:</strong> Utilizado para criar, em tempo de execução, uma implementação da interface de callback do sistema (<code>LearnCallback</code>).</p>
+    </li>
+</ul>
+
+<h4>Estrutura de Classes (Pacote <code>util</code>)</h4>
+<p>Para manter a arquitetura limpa (<em>Clean Architecture</em>), a lógica complexa foi isolada:</p>
+<ul>
+    <li><p><strong><code>IrReflectionUtil</code>:</strong> Encapsula a complexidade do Reflection e Proxy.</p></li>
+    <li><p><strong><code>IrLearningListener</code>:</strong> Interface de callback limpa para a UI.</p></li>
+    <li><p><strong><code>IrSignal</code>:</strong> DTO (Data Transfer Object) que transporta frequência e padrão de forma segura.</p></li>
+</ul>
+
+<h4>Fluxo de Dados (Recebimento/Learning):</h4>
+<pre><code>1. UI: Usuário clica em "Aprender"
+2. App (Reflection): Invoca startLearning no Framework e passa um Proxy
+3. Framework/HAL: Envia comando ao Driver e aguarda
+4. Driver: Escreve LAST_RECV no sysfs e faz polling filtrando a resposta
+5. Retorno: Driver devolve dados limpos → HAL processa → App recebe callback
+6. UI: Formulário é preenchido automaticamente
 </code></pre>
-<p>Esses comandos utilizam a biblioteca <code inline="">ConsumerIrManager</code> para enviar sinais diretamente à HAL, que repassa ao driver e ao firmware.</p>
+
 <hr>
-<h2>Tecnologias e Integração</h2>
 
-Camada | Função | Interface
--- | -- | --
-Aplicativo Android | Envia comandos via ConsumerIrManager | API pública Android
-HAL AIDL | Recebe e encaminha comandos transmit() | /sys/kernel/infrared/transmit
-Driver Customizado | Repassa comandos via USB para ESP32 | Módulo de kernel (ir_emitter.c)
-Firmware ESP32 | Emite o sinal físico via LED IR | IRsend.sendRaw()
+<h2>Resumo da Integração</h2>
 
+<table border="1" style="border-collapse: collapse; width: 100%;">
+    <thead>
+        <tr>
+            <th>Camada</th>
+            <th>Função no TX (Envio)</th>
+            <th>Função no RX (Aprendizado)</th>
+            <th>Interface</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>App Android</strong></td>
+            <td>Chama <code>irManager.transmit()</code></td>
+            <td>Chama <code>startLearning()</code> via <strong>Reflection</strong></td>
+            <td><code>ConsumerIrManager</code></td>
+        </tr>
+        <tr>
+            <td><strong>Framework</strong></td>
+            <td>Repassa para o Serviço</td>
+            <td>Gerencia Callback e Threading</td>
+            <td><code>IConsumerIrService</code></td>
+        </tr>
+        <tr>
+            <td><strong>HAL (AIDL)</strong></td>
+            <td>Formata e escreve no Sysfs</td>
+            <td>Escreve gatilho e lê resposta</td>
+            <td><code>/sys/kernel/infrared/*</code></td>
+        </tr>
+        <tr>
+            <td><strong>Driver</strong></td>
+            <td>Envia <code>TX ...</code> via USB</td>
+            <td>Envia <code>LAST_RECV</code>, filtra logs e retorna</td>
+            <td>Módulo <code>ir_remote.ko</code></td>
+        </tr>
+        <tr>
+            <td><strong>Firmware</strong></td>
+            <td>Aciona LED IR</td>
+            <td>Captura sensor e imprime na Serial</td>
+            <td>ESP32 / Arduino</td>
+        </tr>
+    </tbody>
+</table>
 
-<p>Fluxo de comunicação:</p>
-<pre><code>App → HAL → Driver → Firmware (ESP32) → LED IR
-</code></pre>
 <hr>
-<h2>Resultados e Melhorias Futuras</h2>
-<p><strong>Concluído:</strong></p>
+
+<h2>Resultados Alcançados</h2>
+<p>Diferente da versão inicial, o <strong>IrRemote</strong> agora é uma solução completa de controle universal:</p>
 <ul>
-<li>
-<p>Aplicativo funcional e integrado com HAL real;</p>
-</li>
-<li>
-<p>Suporte completo ao envio de comandos IR;</p>
-</li>
-<li>
-<p>Interface intuitiva e responsiva.</p>
-</li>
+    <li>
+        <p>✅ <strong>Integração Total:</strong> Comunicação bidirecional (Envio e Recebimento) funcionando.</p>
+    </li>
+    <li>
+        <p>✅ <strong>Robustez:</strong> Tratamento de erros (Timeouts, Hardware desconectado) e concorrência (Threads de background).</p>
+    </li>
+    <li>
+        <p>✅ <strong>Persistência:</strong> Banco de dados local (Room/SQLite) para salvar dispositivos e comandos aprendidos.</p>
+    </li>
+    <li>
+        <p>✅ <strong>Usabilidade:</strong> Fluxo intuitivo com Dialogs, Loadings e Feedback visual (Toasts).</p>
+    </li>
 </ul>
-<p><strong>Pendências e melhorias:</strong></p>
-<ul>
-<li>
-<p>Permitir ao usuário <strong>cadastrar novos dispositivos</strong> diretamente pela interface;</p>
-</li>
-<li>
-<p>Implementar <strong>edição e exclusão</strong> de comandos;</p>
-</li>
-<li>
-<p>Corrigir pequenos bugs de layout e validação;</p>
-</li>
-<li>
-<p>Unificar lógica de cadastro local com armazenamento persistente.</p>
-</li>
-</ul>
+
 <hr>
+
 <h2>Conclusão</h2>
 <p>A etapa de desenvolvimento dos aplicativos consolidou toda a integração da pilha de software:</p>
-<p><strong>Android App → HAL → Driver → Firmware → Hardware (LED IR)</strong></p>
-<p>O <strong>IrHalApp</strong> foi essencial para validar a comunicação técnica, enquanto o <strong>IrRemote</strong> representou a transição para um produto final utilizável, capaz de controlar dispositivos reais por infravermelho, com base na arquitetura completa desenvolvida pelo projeto.</p></body></html>
+<p><strong>Android App → Framework → HAL → Driver → Firmware → Hardware</strong></p>
+<p>O projeto evoluiu de uma prova de conceito de envio de sinais para um <strong>Clonador de Controles Remotos</strong> funcional, demonstrando domínio sobre toda a pilha do Android, do Kernel à Interface do Usuário.</p>
