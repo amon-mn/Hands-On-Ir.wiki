@@ -27,7 +27,7 @@ Nosso projeto está dividido em **5 Sprints**, focando em entregas funcionais a 
 | Sprint 1     | 06/10 – 17/10  | Conexão Core Mínima                           | Pipeline de Teste Funcional (App → ESP32/Ping) estabelecido.       |
 | Sprint 2     | 20/10 – 31/10  | Transmissão Mínima                            | Sucesso na Transmissão IR Simples. **APRESENTAÇÃO PARCIAL (31/10)**|
 | Sprint 3     | 03/11 – 14/11  | Estabilidade & SELinux                        | SELinux Configurado e Gerenciamento de Buffer Implementado.        |
-| Sprint 4     | 17/11 – 28/11  | Produto Final & Testes                        | App completo e Testes validados nos 3 Dispositivos Reais.          | |**APRESENTAÇÃO FINAL (28/11)** |
+| Sprint 4     | 17/11 – 26/11  | Produto Final & Testes                        | App completo e Testes validados nos 3 Dispositivos Reais.          | |**APRESENTAÇÃO FINAL (26/11)** |
 
 ---
 
