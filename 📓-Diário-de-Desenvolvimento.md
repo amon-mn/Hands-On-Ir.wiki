@@ -306,3 +306,152 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 * [Todos] Preparar documentação e relatório técnico final do projeto DevTitans IR.
 * [Amon / Mateus / Thiago] Consolidar documentação da HAL e App na Wiki.
 * [Thiago] Validar testes com hardware físico.
+
+# Diário de Desenvolvimento - Etapa Final (REC e Integração Avançada)
+
+Este documento registra as atividades, o progresso, os problemas e as soluções da equipe durante a implementação do fluxo de recepção e integração final do projeto.
+
+---
+
+## 📅 05/11/2025 - Sprint 4
+
+**Presentes:** Amon, Thiago, Mateus, George, Marcelo
+
+### ✅ Atividades Chave
+* **Gestão:** Realização da **Apresentação Parcial do Projeto**.
+* **Planejamento:** Definição da estratégia para a implementação do fluxo de leitura (Hardware → App), que não existia até o momento.
+
+### ⚠️ Problemas Encontrados
+* N/A.
+
+### 🔜 Próximos Passos
+* Iniciar a implementação do Driver de Kernel com foco exclusivo em recepção.
+
+---
+
+## 📅 07/11/2025 - Sprint 4
+
+**Presentes:** Amon, Thiago, Mateus, George
+
+### ✅ Atividades Chave
+* **Driver (Kernel):** Mudança de estratégia de leitura. Abandono da tentativa de leitura assíncrona contínua para o modelo orientado a eventos.
+* **Sysfs:** Implementação do comando de gatilho `LAST_RECV` no novo nó `/sys/kernel/infrared/receive`.
+* **Firmware:** Adaptação da lógica de loop para responder apenas quando solicitado pelo gatilho, evitando flood na serial.
+
+### ⚠️ Problemas Encontrados
+* **Condição de Corrida:** O Driver travava se o App tentasse ler (REC) enquanto enviava (TX), pois ambos usavam o mesmo barramento USB sem proteção.
+
+### 🔜 Próximos Passos
+* Implementar proteção de concorrência no Driver.
+
+---
+
+## 📅 10/11/2025 - Sprint 4
+
+**Presentes:** Amon, Thiago, Mateus, George
+
+### ✅ Atividades Chave
+* **Driver (Segurança):** Implementação de `struct mutex ir_lock` envolvendo as chamadas USB para blindar o acesso ao dispositivo.
+* **Framework:** Definição da interface `IConsumerIrService` com suporte a *callbacks*, necessária para avisar o App quando um sinal chegar.
+
+### ⚠️ Problemas Encontrados
+* **Estouro de Pilha (Stack Overflow):** Ao tentar aumentar o buffer de recepção para suportar sinais longos, o Kernel emitia *warnings* ou travava devido ao limite de tamanho de variáveis locais.
+
+### 🔜 Próximos Passos
+* Alterar a alocação de memória do Driver para a Heap (`kmalloc`).
+
+---
+
+## 📅 12/11/2025 - Sprint 4
+
+**Presentes:** Amon, Thiago, Mateus, George
+
+### ✅ Atividades Chave
+* **Driver (Parsing):** Criação do **Scanner de Assinatura** (`REC ...`) para filtrar logs de debug que o firmware enviava misturado com os dados.
+* **HAL:** Ajuste para ler a resposta limpa do Driver e encaminhar ao Framework.
+
+### ⚠️ Problemas Encontrados
+* O Framework Android não expõe nativamente classes de Callback para Apps de terceiros, dificultando a entrega do sinal recebido para a UI.
+
+### 🔜 Próximos Passos
+* Desenvolver solução de Reflection no App para acessar o Framework.
+
+---
+
+## 📅 14/11/2025 - Sprint 4
+
+**Presentes:** Amon, Thiago, Mateus, George
+
+
+### ✅ Atividades Chave
+* **App (UI):** Criação da interface de "Aprendizado", com layout alternando entre `ProgressBar` (aguardando hardware) e Formulário de Edição.
+* **Framework:** Alteração crítica: Mudança da definição do `LearnCallback` de `abstract class` para `interface`, permitindo a interceptação pelo App.
+
+### ⚠️ Problemas Encontrados
+* A UI do App ficava congelada (ANR) enquanto aguardava a resposta do Driver, que pode levar alguns segundos.
+
+### 🔜 Próximos Passos
+* Implementar gerenciamento de Threads no App.
+
+---
+
+## 📅 17/11/2025 - Sprint 5
+
+**Presentes:** Amon, Thiago, Mateus, George
+
+### ✅ Atividades Chave
+* **App (Logic):** Implementação do **Dynamic Proxy** (`InvocationHandler`). O App agora cria uma instância da interface do Framework em tempo de execução para receber o sinal IR.
+
+### ⚠️ Problemas Encontrados
+* Código do App ficou acoplado e difícil de manter com muitas chamadas de Reflection misturadas à Activity.
+
+### 🔜 Próximos Passos
+* Refatorar o código do App.
+
+---
+
+## 📅 19/11/2025 - Sprint 5
+
+**Presentes:** Amon, Thiago, Mateus, George
+
+
+### ✅ Atividades Chave
+* **App (Refatoração):** Separação em camadas (`IrSignal` DTO, `IrLearningListener`).
+* **Concorrência:** Uso de `ExecutorService` para chamadas de Threads secundárias e `Handler` para atualizar a UI, garantindo fluidez.
+
+### ⚠️ Problemas Encontrados
+* Dificuldade em gerenciar o ciclo de vida: se o usuário saísse da tela durante a leitura, o driver continuava ocupado. Adicionado `stopLearning` no `onStop`.
+
+### 🔜 Próximos Passos
+* Finalizar as funcionalidades de gerenciamento de dispositivos.
+
+---
+
+## 📅 21/11/2025 - Sprint 5
+
+**Presentes:** Amon, Thiago, Mateus, George
+
+### ✅ Atividades Chave
+* **App (CRUD):** Implementação de Editar e Excluir dispositivos na tela inicial.
+* **Banco de Dados:** Atualização das queries do Room para suportar as novas operações.
+
+### ⚠️ Problemas Encontrados
+* **Desafio Extra:** Tentativa de implementar funcionalidade adicional de aprendizagem de sinais IR, mas constatou-se inviabilidade técnica de conclusão dentro do prazo restante devido à complexidade da integração entre HAL e Framework atuais.
+
+### 🔜 Próximos Passos
+* Documentação e encerramento.
+
+---
+
+## 📅 24/11/2025 - Sprint 5
+
+**Presentes:** Amon, Thiago, Mateus, George
+
+### ✅ Atividades Chave
+* **Apresentação:** Finalização dos slides, destacando a solução de Proxy Dinâmico e a robustez do Driver.
+
+### ⚠️ Problemas Encontrados
+* N/A.
+
+### 🔜 Próximos Passos
+* Entrega final e apresentação do projeto.
