@@ -113,7 +113,7 @@ Este documento registra as atividades, o progresso, os problemas e as soluções
 
 ---
 
-## 📅 10/10/2025 – Sprint
+## 📅 10/10/2025 – Sprint 1
 
 **Presentes:** Amon, Thiago, Mateus, Marcelo, George
 
