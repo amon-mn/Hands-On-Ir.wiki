@@ -14,7 +14,9 @@ O projeto usa:
 ## 1. Diagrama de ligações
 
 
-![Diagrama de ligações – IR ASCII Console](docs/IrProject_bb.png)
+![Diagrama de ligações – IR ASCII Console](
+<img width="1981" height="1007" alt="IrProject_bb" src="https://github.com/user-attachments/assets/78799d2f-7374-46d8-af65-cc2bfc6bbb3d" />
+IrProject_bb.png)
 
 Visão geral do hardware:
 
