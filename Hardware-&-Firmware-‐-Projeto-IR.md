@@ -13,9 +13,8 @@ O projeto usa:
 
 ## 1. Diagrama de ligações
 
-> (Após subir a imagem pro repositório `.wiki`, use algo como:)
 
-![Diagrama de ligações – IR ASCII Console](IrProject_bb.png)
+![Diagrama de ligações – IR ASCII Console](docs/IrProject_bb.png)
 
 Visão geral do hardware:
 
